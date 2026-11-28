@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, link } from '../consts';
+
+const principles = [
+  {
+    title: '全景优先',
+    body: '先给地图，再给坐标。任何一篇拆解，都先回答「它在整个体系里处于哪一层、替代了什么」，而不是直接进入 API 细节。',
+  },
+  {
+    title: '道重于术',
+    body: '框架会过时，设计约束不会。我关心的是某个方案在什么约束下成立、换一个约束是否还成立，而不是它今天的版本号。',
+  },
+  {
+    title: '可验证',
+    body: '结论要么有代码、要么有数据、要么有可复现的推理链条。不确定的地方会明确标注「待核实」，不装作已经想清楚。',
+  },
+];
+
+const sections = ['主题', '全景', '问题', '拆解', '延伸', '我的思考'];
+---
+
+<BaseLayout title="关于" description="wanut：专注 Agent 与操作系统，把前沿拆到能看见骨架，把想法做成能跑的产品。">
+  <section class="container-page pt-16 pb-12 md:pt-20">
+    <p class="eyebrow">ABOUT</p>
+    <h1 class="mt-4 max-w-[24ch] font-serif text-[clamp(1.9rem,4.6vw,2.9rem)] font-semibold leading-[1.25] tracking-[-0.02em]">
+      我在做 Agent，也在给它造一个足够小的操作系统。
+    </h1>
+
+    <div class="mt-8 max-w-[62ch] space-y-4 text-[15px] leading-[1.95] text-muted">
+      <p>
+        我是 {SITE.author}，专注 Agent 与操作系统。日常工作围绕两条线：一是做个人助理型 Agent 产品，
+        二是尝试构建一个适合 Agent 运行的最小操作系统。
+      </p>
+      <p>
+        写这个站点的原因很直接：这两个方向都在快速膨胀，但大部分内容停留在「怎么调通」，很少解释「为什么这样设计」。
+        我想把地图画清楚——让刚进入这个领域的人有一张全景图，让已经在里面的人能对某个细分方向形成判断。
+      </p>
+      <p>{SITE.tagline}。这句话既是写作状态，也是产品状态：过程很长，方向明确。</p>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface/50">
+    <div class="container-page grid gap-10 py-14 md:grid-cols-3">
+      {
+        principles.map((item, i) => (
+          <div>
+            <p class="font-mono text-[11px] tracking-widest text-muted">{String(i + 1).padStart(2, '0')}</p>
+            <h2 class="mt-3 font-serif text-lg font-semibold">{item.title}</h2>
+            <p class="mt-2 text-[13.5px] leading-[1.9] text-muted">{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container-page py-14">
+    <p class="eyebrow">写作模板</p>
+    <h2 class="mt-4 font-serif text-xl font-semibold">每篇文章都走同一条路径</h2>
+    <p class="mt-3 max-w-[56ch] text-[14px] leading-[1.9] text-muted">
+      固定结构不是八股，而是为了让读者随时知道自己站在哪里，也让我自己不跳过「全景」直接炫技。
+    </p>
+
+    <ol class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
+      {
+        sections.map((section, i) => (
+          <li class="flex items-center gap-2">
+            <span class="rounded-full border border-line px-3.5 py-1.5 text-[13px]">{section}</span>
+            {i < sections.length - 1 && <span class="text-muted" aria-hidden="true">→</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container-page pb-16">
+    <div class="rounded-xl border border-line p-7 md:p-9">
+      <p class="eyebrow">CONTACT</p>
+      <p class="mt-3 max-w-[56ch] text-[14.5px] leading-[1.9]">
+        想讨论 Agent 架构、操作系统设计，或者发现文中哪里写错了——都欢迎直接找我。纠错比赞美有用。
+      </p>
+      <div class="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-mono text-[13px]">
+        <a href={`mailto:${SITE.email}`} class="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+          {SITE.email}
+        </a>
+        <span class="text-muted">/</span>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+          GitHub
+        </a>
+        <span class="text-muted">/</span>
+        <a href={link('/rss.xml')} class="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+          RSS
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

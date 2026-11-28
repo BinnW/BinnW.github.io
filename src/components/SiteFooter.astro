@@ -1,0 +1,16 @@
+---
+import { SITE, link } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="container-page flex flex-col gap-4 py-10 text-[13px] text-muted md:flex-row md:items-center md:justify-between">
+    <p>© {year} {SITE.name} · {SITE.tagline}</p>
+    <div class="flex items-center gap-5">
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">GitHub</a>
+      <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-accent">Email</a>
+      <a href={link('/rss.xml')} class="transition-colors hover:text-accent">RSS</a>
+    </div>
+  </div>
+</footer>

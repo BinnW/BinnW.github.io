@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Songti SC",
+    "Noto Serif SC", Georgia, serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+}
+
+/* 语义色板：值由 :root / .dark 提供，切换主题时无需重写工具类 */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-soft: var(--soft);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --fg: #101418;
+  --muted: #5c6673;
+  --line: #e3e2dc;
+  --accent: #002fa7; /* 克莱因蓝 */
+  --accent-fg: #ffffff;
+  --soft: rgba(0, 47, 167, 0.06);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #070a10;
+  --surface: #0d121a;
+  --fg: #e8ebf0;
+  --muted: #8b95a6;
+  --line: #1b2330;
+  --accent: #6e8bff; /* 暗色下提亮，保证对比度 */
+  --accent-fg: #ffffff;
+  --soft: rgba(110, 139, 255, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .hairline {
+    border-top: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  /* ---------- 正文排版 ---------- */
+  .prose {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--fg);
+  }
+
+  .prose > * + * {
+    margin-top: 1.15em;
+  }
+
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.35;
+    scroll-margin-top: 96px;
+  }
+
+  .prose h2 {
+    margin-top: 2.75em;
+    font-size: 1.55rem;
+  }
+
+  .prose h2::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 2px;
+    margin-bottom: 16px;
+    background: var(--accent);
+  }
+
+  .prose h3 {
+    margin-top: 2em;
+    font-size: 1.2rem;
+  }
+
+  .prose h4 {
+    margin-top: 1.6em;
+    font-size: 1.02rem;
+  }
+
+  .prose a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .prose strong {
+    font-weight: 600;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.4em;
+  }
+
+  .prose ul {
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose li::marker {
+    color: var(--muted);
+  }
+
+  .prose blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.1em;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  .prose code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--soft);
+    border-radius: 4px;
+    padding: 0.15em 0.4em;
+  }
+
+  .prose pre {
+    background: #0b0f17;
+    border: 1px solid #1b2330;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .prose pre code {
+    background: transparent;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .prose img {
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 2.5em;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .prose th,
+  .prose td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .prose th {
+    font-weight: 600;
+    color: var(--muted);
+  }
+}
+
+/* class 驱动的暗色模式（配合 <html class="dark">），而非仅跟随系统 */
+@custom-variant dark (&:where(.dark, .dark *));

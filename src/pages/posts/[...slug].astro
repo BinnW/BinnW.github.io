@@ -1,0 +1,137 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, TRACKS, formatDate, link } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const track = TRACKS[post.data.track];
+const chars = (post.body ?? '').replace(/\s/g, '').length;
+const minutes = Math.max(1, Math.round(chars / 400));
+
+const all = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const index = all.findIndex((item) => item.id === post.id);
+const prev = all[index + 1];
+const next = all[index - 1];
+
+const toc = headings.filter((heading) => heading.depth === 2);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  author: { '@type': 'Person', name: SITE.author, url: SITE.github },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+>
+  <article class="container-page pt-12 md:pt-16">
+    <a href={link(track.href)} class="font-mono text-[11.5px] tracking-widest text-muted transition-colors hover:text-accent">
+      ← {track.label}
+    </a>
+
+    <header class="mt-6 max-w-[68ch]">
+      <div class="flex flex-wrap items-center gap-3 font-mono text-[11.5px] tracking-wide text-muted">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        <span aria-hidden="true">/</span>
+        <span>约 {minutes} 分钟</span>
+        {post.data.updated && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span>更新于 {formatDate(post.data.updated)}</span>
+          </>
+        )}
+      </div>
+
+      <h1 class="mt-5 font-serif text-[clamp(1.85rem,4.6vw,2.7rem)] font-semibold leading-[1.3] tracking-[-0.015em]">
+        {post.data.title}
+      </h1>
+
+      <p class="mt-5 text-[14.5px] leading-[1.9] text-muted">{post.data.description}</p>
+
+      {
+        post.data.tags.length > 0 && (
+          <ul class="mt-5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11.5px] text-muted">
+            {post.data.tags.map((tag) => (
+              <li>#{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <div class="my-10 border-t border-line" />
+
+    {
+      toc.length >= 3 && (
+        <nav class="mb-10 max-w-[68ch] rounded-lg border border-line bg-surface/60 p-5" aria-label="目录">
+          <p class="font-mono text-[11px] tracking-widest text-muted">CONTENTS</p>
+          <ol class="mt-3 space-y-1.5 text-[13.5px]">
+            {toc.map((heading) => (
+              <li>
+                <a href={`#${heading.slug}`} class="text-muted transition-colors hover:text-accent">
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="mt-16 max-w-[68ch] border-t border-line pt-8">
+      <p class="text-[13px] text-muted">
+        如果这篇对你有帮助，欢迎通过 <a href={link('/rss.xml')} class="text-accent">RSS</a> 订阅，或发邮件到
+        <a href={`mailto:${SITE.email}`} class="text-accent">{SITE.email}</a> 讨论。
+      </p>
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        {
+          prev && (
+            <a href={link(`/posts/${prev.id}`)} class="group rounded-lg border border-line p-4 transition-colors hover:border-accent/50">
+              <span class="font-mono text-[11px] tracking-widest text-muted">上一届 ←</span>
+              <p class="mt-1.5 text-[13.5px] leading-snug transition-colors group-hover:text-accent">{prev.data.title}</p>
+            </a>
+          )
+        }
+        {
+          next && (
+            <a
+              href={link(`/posts/${next.id}`)}
+              class="group rounded-lg border border-line p-4 text-right transition-colors hover:border-accent/50 sm:col-start-2"
+            >
+              <span class="font-mono text-[11px] tracking-widest text-muted">→ 下一篇</span>
+              <p class="mt-1.5 text-[13.5px] leading-snug transition-colors group-hover:text-accent">{next.data.title}</p>
+            </a>
+          )
+        }
+      </div>
+    </footer>
+  </article>
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>

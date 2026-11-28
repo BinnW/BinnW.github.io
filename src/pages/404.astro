@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { link } from '../consts';
+---
+
+<BaseLayout title="页面不存在" noindex>
+  <section class="container-page flex min-h-[52vh] flex-col justify-center py-20">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-4 font-serif text-[clamp(1.8rem,4.5vw,2.6rem)] font-semibold tracking-tight">
+      这里还没有内容
+    </h1>
+    <p class="mt-4 max-w-[46ch] text-[14px] leading-[1.9] text-muted">
+      地址可能写错了，或者这篇文章还没被写出来。回到首页，或者从技术拆解开始。
+    </p>
+    <div class="mt-8 flex gap-3">
+      <a href={link('/')} class="rounded-full bg-accent px-5 py-2.5 text-[13.5px] text-accent-fg">回到首页</a>
+      <a href={link('/tech')} class="rounded-full border border-line px-5 py-2.5 text-[13.5px]">技术拆解</a>
+    </div>
+  </section>
+</BaseLayout>

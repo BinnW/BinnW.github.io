@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { TRACKS, link } from '../consts';
+
+export function getStaticPaths() {
+  return [{ params: { track: 'tech' } }, { params: { track: 'product' } }];
+}
+
+const trackKey = Astro.params.track as keyof typeof TRACKS;
+const track = TRACKS[trackKey];
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.track === trackKey)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const description =
+  trackKey === 'tech'
+    ? 'Agent 与操作系统领域的技术拆解：框架全景、设计理念与源码骨架。'
+    : '个人助理型 Agent 与最小 Agent OS 的产品实践：从想法到能跑，包括失败。';
+---
+
+<BaseLayout title={track.label} description={description}>
+  <section class="container-page pt-16 pb-10 md:pt-20">
+    <p class="eyebrow">{track.label}</p>
+    <h1 class="mt-4 font-serif text-[clamp(2rem,5vw,3rem)] font-semibold leading-tight tracking-[-0.02em]">
+      {trackKey === 'tech' ? '把框架拆到骨架' : '从想法到能跑'}
+    </h1>
+    <p class="mt-5 max-w-[52ch] text-[14.5px] leading-[1.95] text-muted">{track.summary}</p>
+    <p class="mt-6 font-mono text-[11.5px] tracking-widest text-muted">
+      {String(posts.length).padStart(2, '0')} ENTRIES
+    </p>
+  </section>
+
+  <section class="container-page pb-8">
+    <div class="border-t border-line">
+      {posts.map((post) => <PostList post={post} />)}
+    </div>
+
+    {
+      posts.length === 0 && (
+        <div class="border-t border-line py-14">
+          <p class="text-[14px] text-muted">
+            这个栏目还在筹备。写作原则是先有全景、再进细节，所以第一篇通常写得最慢。
+          </p>
+          <a href={link(trackKey === 'tech' ? '/product' : '/tech')} class="mt-4 inline-flex items-center gap-2 text-[13px] text-accent">
+            看看另一条线
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
