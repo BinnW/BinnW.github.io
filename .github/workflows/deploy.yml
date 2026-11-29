@@ -19,16 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      # 版本与本地一致（pnpm 12 / Node 22）。若该 pnpm tag 不可用，退回 "10"。
+      # pnpm 版本以 package.json 的 packageManager 字段为准，这里不要再写 version，
+      # 否则 action-setup 会因「两处版本冲突」直接失败（ERR_PNPM_BAD_PM_VERSION）。
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 12
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
