@@ -32,6 +32,7 @@
 | 2026-11-29 | 仓库初始化；Astro 7 + MDX + Tailwind v4 骨架完成；首篇长文《Agent 框架全景》发布 |
 | 2026-11-29 | 首页 / 技术拆解 / 产品实践 / 关于 / RSS / sitemap 构建通过，亮暗双主题视觉走查完成；`astro check` 0 error |
 | 2026-11-29 | 域名定为 `binnw.github.io`（ADR-0002），仓库推送到 GitHub，Actions 部署 |
+| 2026-11-29 | 站点上线：https://binnw.github.io（Pages workflow build），首页 / about / tech / rss / sitemap / 文章页均返回 200 |
 
 ## 月度复盘模板
 
