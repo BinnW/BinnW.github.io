@@ -40,7 +40,7 @@ jobs:
         run: pnpm build
         env:
           # 站点域名来源单一：仓库 Variables 里配 SITE_URL；未配置时用默认值。
-          SITE_URL: ${{ vars.SITE_URL || 'https://wanut.github.io' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://binnw.github.io' }}
           BASE_PATH: ${{ vars.BASE_PATH || '/' }}
 
       - name: Upload artifact

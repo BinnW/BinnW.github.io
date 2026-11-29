@@ -11,7 +11,7 @@
 | 一句话简介 | 一直游到海水变蓝 |
 | 站点标题 | wanut · Agent × Operating System |
 | 联系邮箱 | her3wn@gmail.com |
-| GitHub | https://github.com/BinnW（用户名待迁移为 wanut，见 ADR-0002） |
+| GitHub | https://github.com/BinnW（站点域名 binnw.github.io，域名决策见 ADR-0002） |
 | 语言 | 简体中文为主，技术名词保留英文原词 |
 
 ## 2. 受众与承诺

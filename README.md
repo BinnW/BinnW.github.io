@@ -4,7 +4,7 @@
 
 个人技术博客，内容两条主线：**技术拆解**（框架全景、设计理念、源码骨架）与**产品实践**（个人助理型 Agent、面向 Agent 的最小操作系统）。
 
-站点：https://wanut.github.io · 作者：wanut · her3wn@gmail.com
+站点：https://binnw.github.io · 作者：wanut · her3wn@gmail.com
 
 ## 技术栈
 
@@ -69,7 +69,7 @@ frontmatter 字段（由 `src/content.config.ts` 校验）：
 
 域名通过仓库 Variables 配置，无需改代码：
 
-- `SITE_URL`：默认 `https://wanut.github.io`
+- `SITE_URL`：默认 `https://binnw.github.io`
 - `BASE_PATH`：默认 `/`
 
 ## 文档
