@@ -21,6 +21,7 @@
 ```bash
 pnpm install
 pnpm dev      # http://localhost:4321
+pnpm check
 pnpm build    # 输出到 dist/
 pnpm preview
 ```
